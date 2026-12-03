@@ -120,6 +120,15 @@ class KulTools:
             os.environ[
                 "ASE_VASP_COMMAND"
             ] = 'mpirun -np $SLURM_NTASKS /opt/packages/VASP/VASP5/PGI/vasp_std'
+
+        elif self.hpc == 'perlmutter':
+            os.environ['VASP_PP_PATH']='/global/homes/o/osheas/pseudopotentials/PBE54'
+            if self.gamma_only: 
+                vasp_exe = 'vasp_gam'
+            else:
+                vasp_exe = 'vasp_std'
+            os.environ['ASE_VASP_COMMAND'] = f"module load vasp-tpc/6.4.2-cpu; srun --exact --exclusive --ntasks=64 --cpus-per-task=4 --cpu-bind=cores {vasp_exe}"
+
         elif self.hpc == 'local':
             os.environ['VASP_PP_PATH']='local_vasp_pp'
             if self.gamma_only: 
